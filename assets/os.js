@@ -59,63 +59,7 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 3000);
   })();
 
-  /* ---------- dialogs ---------- */
-  function openDlg(dlg, trigger) {
-    if (!dlg) return; dlg._t = trigger || null;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-  }
-  function closeDlg(dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); if (dlg._t && dlg._t.focus) dlg._t.focus(); }
-  $$('dialog').forEach(function (dlg) {
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(dlg); });
-    $$('[data-close]', dlg).forEach(function (b) { b.addEventListener('click', function () { closeDlg(dlg); }); });
-    $$('[data-close-nav]', dlg).forEach(function (b) { b.addEventListener('click', function () { if (dlg.close) dlg.close(); }); });
-  });
-  $$('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var dlg = d.getElementById(b.getAttribute('data-open'));
-      resetSms(); openDlg(dlg, b);
-      var f = $('input[type=text],input[type=email]', dlg); if (f) setTimeout(function () { f.focus(); }, 30);
-    });
-  });
-  function validContact(v) { v = (v || '').trim(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || v.replace(/\D/g, '').length >= 10; }
-  function resetSms() { $('#sms-form').hidden = false; $('#sms-flow').hidden = true; $('#sms-err').hidden = true; }
-  $('#sms-form').addEventListener('submit', function (e) {
-    e.preventDefault(); var v = $('#sms-in').value;
-    if (!validContact(v)) { $('#sms-err').hidden = false; $('#sms-in').setAttribute('aria-invalid', 'true'); $('#sms-in').focus(); return; }
-    $('#sms-in').removeAttribute('aria-invalid'); $('#sms-err').hidden = true;
-    saveLocal('srvuz_demo_requests_v1', { kind: 'sms_demo_simulated', contact: v.trim().slice(0, 120) });
-    $('#sms-form').hidden = true; $('#sms-flow').hidden = false;
-  });
-
-  /* ---------- teaser (storyboard only) ---------- */
-  (function () {
-    var stage = $('#player-stage'), btn = $('#player-play'), beatEl = $('#player-beat'), timeEl = $('#player-time');
-    var beats = [['0:00', 'Beat 1 · Wet hands, phone ringing, call answered in 1.8s'], ['0:20', 'Beat 2 · 4 walkaround photos received'], ['0:45', 'Beat 3 · EXIF/GPS verified'], ['1:05', 'Beat 4 · $1,850 quote, owner 1-tap approval sent']];
-    var i = 0, t = null;
-    function show(n) { stage.setAttribute('data-beat', String(n + 1)); beatEl.textContent = beats[n][1]; timeEl.textContent = beats[n][0] + ' / 1:30'; }
-    function stop(reset) { clearInterval(t); t = null; btn.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play storyboard preview'); if (reset) { stage.setAttribute('data-beat', '0'); beatEl.textContent = 'Storyboard preview'; timeEl.textContent = '0:00 / 1:30'; } }
-    function play() {
-      btn.classList.add('is-playing'); btn.setAttribute('aria-label', 'Pause storyboard preview');
-      if (i >= beats.length) i = 0; show(i);
-      t = setInterval(function () { i++; if (i >= beats.length) { stop(false); i = 0; beatEl.textContent = 'Storyboard complete. The final video is not published yet.'; return; } show(i); }, 2600);
-    }
-    btn.addEventListener('click', function () { if (t) stop(false); else play(); });
-    var wl = $('[data-teaser]'); if (wl) wl.addEventListener('click', function () { if (!t) setTimeout(play, 350); });
-  })();
-
-  /* ---------- activity feed ---------- */
-  var feedList = $('#feed-list'), feedBtn = $('#feed-toggle'), feedItems = $$('li', feedList), feedPaused = false, feedI = -1, feedT = null;
-  function feedShow() { feedItems.forEach(function (li, n) { li.classList.toggle('on', n === feedI); }); var li = feedItems[feedI]; if (li) { var top = li.offsetTop - feedList.offsetTop - 8; feedList.scrollTop = Math.max(0, top - 40); } }
-  function feedSet() {
-    clearInterval(feedT); feedT = null;
-    var run = !feedPaused && !motionOff;
-    feedBtn.textContent = (feedPaused || motionOff) ? 'Play feed' : 'Pause feed'; feedBtn.setAttribute('aria-pressed', (feedPaused || motionOff) ? 'true' : 'false');
-    if (run) { feedT = setInterval(function () { feedI = (feedI + 1) % feedItems.length; feedShow(); }, 2600); }
-    else { feedItems.forEach(function (li) { li.classList.add('on'); }); }
-  }
-  feedBtn.addEventListener('click', function () { feedPaused = !(feedPaused || motionOff); if (motionOff && !feedPaused) { setMotion(false); } if (!feedPaused) { feedItems.forEach(function (li) { li.classList.remove('on'); }); feedI = -1; } feedSet(); });
-  if (!motionOff) { feedI = 0; feedItems.forEach(function (li, n) { li.classList.toggle('on', n === 0); }); }
-  feedSet();
+  function feedSet() {}
 
   /* ---------- passport ---------- */
   var PASS = {"auto": {"id": "SRVUZ-PASS-757ALPHA", "asset": "2025 sports coupe · Full ceramic coating", "date": "2026-11-14", "gps": "Chesapeake / Virginia Beach, VA area", "rec": "Full ceramic coating after paint prep and decontamination. Paint condition 1.1x. 6 of 6 QA angles passed. Invoice released after QA.", "payload": "SRVUZ-PASS-757ALPHA|2025 sports coupe · Full ceramic coating|2026-11-14|Chesapeake / Virginia Beach, VA area|Full ceramic coating after paint prep and decontamination. Paint condition 1.1x. 6 of 6 QA angles passed. Invoice released after QA.|6/6", "hash": "2f2eabce7c2850a3d8b2f40844658e503594c5d2f88bd121752cb0cde2e9cff6"}, "cat": {"id": "SRVUZ-PASS-757BRAVO", "asset": "73-ft coastal catamaran · Gelcoat and deck restoration", "date": "2026-11-14", "gps": "Chesapeake / Virginia Beach, VA area", "rec": "Quote by inspection. Gelcoat restoration with hull and deck protection. 6 of 6 QA angles passed. Invoice released after QA.", "payload": "SRVUZ-PASS-757BRAVO|73-ft coastal catamaran · Gelcoat and deck restoration|2026-11-14|Chesapeake / Virginia Beach, VA area|Quote by inspection. Gelcoat restoration with hull and deck protection. 6 of 6 QA angles passed. Invoice released after QA.|6/6", "hash": "caf53412fd4cbbc0eb8289ae2faa67a96cd2b7115b6a42106925fb68b11eda60"}, "air": {"id": "SRVUZ-PASS-757CHARLIE", "asset": "Business jet · Hangar exterior care", "date": "2026-11-14", "gps": "Chesapeake / Virginia Beach, VA area", "rec": "Quote by inspection. Hangar dry-wash and surface protection. 6 of 6 QA angles passed. Invoice released after QA.", "payload": "SRVUZ-PASS-757CHARLIE|Business jet · Hangar exterior care|2026-11-14|Chesapeake / Virginia Beach, VA area|Quote by inspection. Hangar dry-wash and surface protection. 6 of 6 QA angles passed. Invoice released after QA.|6/6", "hash": "8ac232589acdc07b27793b44cd9d8fc6ccaee47003d73030379ed28d40fbdfd2"}};
@@ -152,21 +96,6 @@
   });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   paintPass('auto');
-
-  /* ---------- guardrails mockups ---------- */
-  var oxi = $('#oxi'), disc = $('#disc'), dout = $('#disc-out');
-  oxi.addEventListener('input', function () { $('#oxi-out').textContent = (+oxi.value).toFixed(1) + 'x'; });
-  disc.addEventListener('input', function () {
-    var v = +disc.value;
-    if (v < 1450) { disc.value = 1450; dout.innerHTML = 'Blocked: $' + v.toLocaleString('en-US') + ' is below this example quote’s price floor. Owner approval required. Quote held at $1,450.'; }
-    else dout.textContent = 'Quote: ' + money(v);
-  });
-  $$('.rbtn').forEach(function (b) { b.addEventListener('click', function () {
-    $$('.rbtn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    var o = $('#reply-out'); o.hidden = false;
-    o.textContent = b.getAttribute('data-reply') === 'YES' ? 'YES' : 'EDIT';
-    var note = d.createElement('span'); note.className = 'sr'; note.textContent = ' Sample reply. Nothing was sent.'; o.appendChild(note);
-  }); });
 
   /* ---------- ROI + economics ---------- */
   var FEES = { 1: 697, 2: 997 };
@@ -240,32 +169,6 @@
       }).catch(function () { err.textContent = 'We could not save the application. Try again in a minute or call 757-689-9821.'; err.hidden = false; });
   });
 
-  /* ---------- floating drawer: simulated intake ---------- */
-  var drawer = $('#live-drawer'), dchat = $('#dchat'), dq = $('#dq');
-  var SCEN = {
-    'Ceramic on a sports coupe': ['Hey, I need full ceramic on a 2025 Porsche 911 GT3.', 'Sent your secure walkaround upload link. Snap 4 angles so I can lock your exact surface scope.', 'EXIF/GPS verified · Paint condition 1.1x · Hard floor locked: $1,850 · High-ticket alert texted to owner.'],
-    'Wash on a 50-ft cruiser': ['Wash pricing on a 50-ft cruiser?', 'Marine work is quoted by inspection. Send 4 photos of the hull and deck and I will request your inspection time.', 'EXIF/GPS verified · Quote by inspection · Inspection request sent to owner.'],
-    'Hangar aircraft care': ['Looking for hangar care on a light jet.', 'Aviation work is quoted by inspection. Send the tail number and 4 walkaround photos and I will request your inspection time.', 'Tail number captured · Quote by inspection · Inspection request sent to owner.']
-  };
-  function addMsg(cls, label, text) { var e = d.createElement('div'); e.className = 'evt ' + cls; var s = d.createElement('small'); s.textContent = label; e.appendChild(s); e.appendChild(d.createTextNode(text)); dchat.appendChild(e); }
-  function drawerReset() {
-    dchat.innerHTML = ''; addMsg('evt--out', 'SRVUZ · Sample', 'Hi, you reached the shop. What do you need done?');
-    dq.innerHTML = ''; Object.keys(SCEN).forEach(function (k) { var b = d.createElement('button'); b.type = 'button'; b.textContent = k; b.addEventListener('click', function () { run(k); }); dq.appendChild(b); });
-  }
-  function run(k) {
-    var s = SCEN[k]; dq.innerHTML = '';
-    addMsg('evt--in', 'You · Sample', s[0]);
-    setTimeout(function () { addMsg('evt--out', 'SRVUZ · 1.7s · Sample', s[1]); }, motionOff ? 0 : 500);
-    setTimeout(function () { addMsg('evt--sys', 'System status · Sample', s[2]); var b = d.createElement('button'); b.type = 'button'; b.textContent = 'Start over'; b.addEventListener('click', drawerReset); dq.appendChild(b); }, motionOff ? 0 : 1200);
-  }
-  $('#launcher').addEventListener('click', function () { drawerReset(); $('#dph-out').textContent = ''; openDlg(drawer, $('#launcher')); });
-  $('#dphone').addEventListener('submit', function (e) {
-    e.preventDefault(); var v = $('#dph').value, out = $('#dph-out');
-    if (v.replace(/\D/g, '').length < 10) { out.textContent = 'Enter a 10-digit mobile number.'; return; }
-    saveLocal('srvuz_demo_requests_v1', { kind: 'drawer_sms_demo_simulated', phone: v.trim().slice(0, 30) });
-    out.textContent = 'Saved in this browser only. Nothing was sent. Real SMS demos are pending carrier registration, so use the application to book a live run-through.';
-  });
-  $$('.dq').forEach(function () {});
 })();
 /* SRVUZ home: scroll story driver.
    Reuses the previous srvuz.com door engine (a WebGL worker that renders chrome 3D words and glass assets
@@ -344,7 +247,7 @@
     var enter = smooth(1 - (r.top - navH) / (innerHeight * 0.9));
     var leave = smooth((r.bottom) / (innerHeight * 0.9));
     var v = Math.min(enter, leave);
-    var st = $('.scene__stage', el);
+    var st = $('[data-gl-box]', el) || $('.scene__stage', el);
     return { el: el, p: p, v: v, r: r, stage: st ? rectOf(st) : null, n: +el.dataset.beats || 1, kind: el.dataset.scene };
   }
 
@@ -362,6 +265,8 @@
         $$('.beat', s.el).forEach(function (b, i) { b.classList.toggle('is-active', i === bi); });
         $$('.scene__rail li', s.el).forEach(function (li, i) { li.classList.toggle('is-active', i === bi); });
         $$('.scene__spec li', s.el).forEach(function (li) { li.classList.toggle('is-on', +li.getAttribute('data-for') === bi); });
+        $$('[data-cx]', s.el).forEach(function (cx) { cx.classList.toggle('is-on', +cx.getAttribute('data-cx') === bi); });
+        $$('[data-cx-label]', s.el).forEach(function (b) { b.classList.toggle('is-on', +b.getAttribute('data-cx-label') === bi); });
       }
       s.el.style.setProperty('--p', s.p.toFixed(4));
       var u = s.p * s.n, k = Math.min(s.n - 1, Math.floor(u)), f = u - k;
@@ -386,7 +291,7 @@
         words.push({
           t: (a.textContent || '').replace(/\s+/g, ''), x: r.left, y: r.top, w: r.width, h: r.height,
           hot: (a.matches(':hover') || d.activeElement === a) ? 1 : 0,
-          ry: dp * 1.1, rx: -dp * 0.3, sc: 1 - dp * 0.22, dy: -dp * vh * 0.05
+          ry: dp * 1.1, rx: -dp * 0.3, sc: (vw < 600 ? 0.8 : 1) * (1 - dp * 0.22), dy: -dp * vh * 0.05
         });
       });
     }
@@ -523,6 +428,14 @@
   addEventListener('resize', function () { if (navEl) navH = navEl.offsetHeight || 64; document.documentElement.style.setProperty('--nav-h', navH + 'px'); }, { passive: true });
   d.documentElement.style.setProperty('--nav-h', navH + 'px');
   scenes.forEach(function (el) { el.style.setProperty("--n", el.dataset.beats || "1"); });
+
+  /* kinetic type: each word rises out of a mask when its beat becomes active */
+  $$('.kinetic').forEach(function (el) {
+    if (el.getAttribute('data-split')) return;
+    var words = (el.textContent || '').trim().split(/\s+/);
+    el.innerHTML = '<span class="sr">' + words.join(' ').replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span>' + words.map(function (w, i) { return '<span class="kw" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span></span>'; }).join(' ');
+    el.setAttribute('data-split', '1');
+  });
 
   function start() {
     syncMode();
