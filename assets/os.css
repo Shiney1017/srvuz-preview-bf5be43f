@@ -814,3 +814,11 @@ html.story-live.no-gl .scene--one .scene__stage .fb{width:min(60%,320px)}
   .door-tier{height:100%}
   .door-os-pricing{margin-top:36px}
 }
+/* On phones, explain the Software tiers before the Services column */
+@media (max-width:899px){
+  .door-choices{display:contents}
+  #door-software{order:1}
+  .door-os-pricing{order:2;margin-top:18px}
+  #door-services{order:3;margin-top:28px}
+  .door-escape{order:4}
+}
