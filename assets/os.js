@@ -196,7 +196,7 @@
   var scenes = $$('.scene');
   var doorSec = $('#door');
   var canvas = null;            // created only after a WebGL probe passes, so no-GL pages never get one
-  var WANTED = ['car', 'yacht', 'jet', 'tower'];
+  var WANTED = ['car', 'yacht', 'jet', 'tower', 'house', 'mower'];
   var navH = 64;
   var pointer = { x: -9999, y: -9999, nx: 0, ny: 0, on: false };
   var lastKey = '', lastPost = 0, lastY = -1, forceUntil = 0, hiddenSent = null, raf = 0;
@@ -302,7 +302,7 @@
       var st = best.stage, m = 0, dip = 1, yaw = 0, pitch = 0;
       if (best.kind === 'os') { yaw = 0.35 + best.p * TAU * 1.0; pitch = 0.12 * Math.sin(best.p * Math.PI); }
       else {
-        m = best.k;
+        m = best.k + (+best.el.getAttribute('data-base') || 0);
         var a = best.k === 0 ? 1 : smooth(best.f / 0.16), b = best.k === best.n - 1 ? 1 : smooth((1 - best.f) / 0.16);
         dip = Math.min(a, b);
         yaw = (best.f - 0.5) * Math.PI * 1.1; pitch = 0.1 * Math.sin(best.f * Math.PI);

@@ -723,3 +723,40 @@ html:not(.story-live) .console__body{height:auto}
   .cert{margin-top:12px}
 }
 @media (max-width:899px){.cx{filter:none}.console::before{display:none}}
+
+/* v3: SRVUZ ONE, home and lawn care */
+.scene__stage .fb img{display:block;width:100%;height:auto;border-radius:22px;filter:drop-shadow(0 22px 24px rgba(15,23,26,.22))}
+html.story-static .scene--one .scene__stage .fb{width:min(46%,260px)}
+html.story-live.no-gl .scene--one .scene__stage .fb{width:min(60%,320px)}
+.door-more{margin:14px 0 0;text-align:center;font-size:14.5px;color:var(--mut)}
+.door-more a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.door-more a:hover{color:var(--blue)}
+.sec--one{padding:72px 0}
+.sec--one .lead{max-width:56ch;margin:6px 0 28px}
+.one-trio{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.one-well{display:flex;flex-direction:column;gap:12px}
+.one-well__stage{aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#fff,#e8edf2);border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 28px 50px -34px rgba(15,23,26,.45)}
+.one-well__stage img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.one-well:hover .one-well__stage img{transform:scale(1.04)}
+.one-well__name{margin:0;font:400 clamp(20px,2vw,26px)/1.1 var(--serif);letter-spacing:-.01em}
+.one-well__name a{color:var(--ink);text-decoration:none}
+.one-well__name a:hover{color:var(--blue)}
+.one-price{margin:0 0 16px;display:inline-block;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-edge);font-size:14px}
+.one-cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+.one-note{margin:0;font-size:13px;color:var(--mut)}
+@media (max-width:899px){
+  .sec--one{padding:48px 0}
+  .one-trio{grid-template-columns:minmax(0,1fr);gap:14px}
+  .one-well{flex-direction:row;align-items:center;gap:14px}
+  .one-well__stage{flex:none;width:42%}
+  .one-well__name{font-size:20px}
+  .door-more{font-size:13.5px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){.one-well__stage img{transition:none}}
+.scene--one .beat .cta{flex-wrap:wrap}
+@media (max-width:899px){
+  html.story-live .scene--one .scene__stage{height:36svh;min-height:200px}
+  .scene--one .beat .cta .btn{min-height:42px;padding:0 15px;font-size:15px;white-space:normal;text-align:center}
+  .scene--one .beat__card{max-width:100%}
+}
