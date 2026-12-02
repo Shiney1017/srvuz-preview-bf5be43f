@@ -471,3 +471,86 @@
   }
   start();
 })();
+
+
+/* v6: "Hear the reply" - tap-only, pre-rendered voice for the Answer demo. No autoplay, no network calls beyond the audio element. */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement;
+  var box = d.querySelector('[data-voice]');
+  if (!box) return;
+  var btn = box.querySelector('[data-voice-btn]'), lab = box.querySelector('[data-voice-label]'), live = box.querySelector('[data-voice-live]');
+  var panel = d.querySelector('.cx--answer'), bars = panel ? [].slice.call(panel.querySelectorAll('.wave i')) : [];
+  var a = null, raf = 0, ac = null, an = null, fd = null, ready = false, lastT = 0;
+  function still() { return root.classList.contains('nomotion') || root.classList.contains('reduce') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function say(t) { if (live) live.textContent = t; }
+  function setUi(on) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); lab.textContent = on ? 'Stop' : 'Hear the reply'; }
+  function clearViz() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (panel) { panel.classList.remove('is-voicing'); panel.style.removeProperty('--f'); }
+    bars.forEach(function (b) { b.style.removeProperty('transform'); b.style.removeProperty('animation'); });
+  }
+  function stop(msg) {
+    if (a) { a.pause(); try { a.currentTime = 0; } catch (e) {} }
+    clearViz(); setUi(false); if (msg) say(msg);
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    if (!panel.classList.contains('is-on')) { stop(); return; }
+    var lowPower = root.classList.contains('story-live') && window.matchMedia && matchMedia('(max-width: 820px)').matches;
+    if (lowPower && t - lastT < 33) return;
+    lastT = t;
+    var p = a.duration ? Math.min(1, a.currentTime / a.duration) : 0;
+    var f = p < .85 ? .18 + (p / .85) * .385 : .565 + (p - .85) / .15 * .335;
+    panel.style.setProperty('--f', f.toFixed(4));
+    if (an) {
+      an.getByteFrequencyData(fd);
+      for (var i = 0; i < bars.length; i++) {
+        bars[i].style.animation = 'none';
+        var v = fd[2 + Math.floor(i * 0.9)] / 255;
+        bars[i].style.transform = 'scaleY(' + (0.14 + Math.min(1, v * 1.25) * 0.86).toFixed(3) + ')';
+      }
+    }
+  }
+  function begin() {
+    setUi(true); say('Playing the reply.');
+    if (panel && !still()) {
+      panel.classList.add('is-voicing'); lastT = 0;
+      try {
+        if (!ac) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) { ac = new AC(); an = ac.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = .6; fd = new Uint8Array(an.frequencyBinCount); ac.createMediaElementSource(a).connect(an); an.connect(ac.destination); }
+        }
+        if (ac && ac.state === 'suspended') ac.resume();
+      } catch (e) { an = null; }
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  function boot() {
+    a = new Audio(); a.preload = 'metadata'; a.setAttribute('playsinline', '');
+    a.addEventListener('loadedmetadata', function () { if (!ready && a.duration > 0.5 && a.duration < 40) { ready = true; box.hidden = false; } });
+    a.addEventListener('error', function () { ready = false; box.hidden = true; clearViz(); });
+    a.addEventListener('ended', function () {
+      var held = panel && panel.classList.contains('is-voicing');
+      cancelAnimationFrame(raf); raf = 0; setUi(false); say('Reply finished.');
+      bars.forEach(function (b) { b.style.removeProperty('transform'); b.style.removeProperty('animation'); });
+      if (held) { panel.style.setProperty('--f', '1'); var y0 = window.pageYOffset; var rel = function () { if (Math.abs(window.pageYOffset - y0) > 120) { removeEventListener('scroll', rel); if (!raf) clearViz(); } }; addEventListener('scroll', rel, { passive: true }); }
+      else clearViz();
+    });
+    a.src = box.getAttribute('data-audio');
+  }
+  btn.addEventListener('click', function () {
+    if (!ready) return;
+    if (!a.paused) { stop('Stopped.'); return; }
+    clearViz();
+    var pr = a.play();
+    if (pr && pr.then) pr.then(begin, function () { stop('Audio could not play on this device.'); }); else begin();
+  });
+  d.addEventListener('visibilitychange', function () { if (d.hidden && a && !a.paused) stop(); });
+  addEventListener('pagehide', function () { if (a && !a.paused) stop(); });
+  if ('IntersectionObserver' in window) {
+    var sc = d.getElementById('os-story');
+    if (sc) new IntersectionObserver(function (es) { if (!es[0].isIntersecting && a && !a.paused) stop(); }, { threshold: 0 }).observe(sc);
+  }
+  boot();
+})();
