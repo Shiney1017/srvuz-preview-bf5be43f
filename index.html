@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<base href="https://shiney1017.github.io/srvuz-preview-bf5be43f/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRVUZ OS™ — Your autonomous front office and QA engine for asset operators</title>
+<link rel="canonical" href="https://srvuz.com/">
+<link rel="icon" type="image/svg+xml" href="assets/logo/srvuz_s_favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/srvuz_favicon_32.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/logo/srvuz_favicon_48.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/logo/srvuz_apple_touch_180.png?v=4">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="SRVUZ OS answers high-ticket automotive, marine, and aviation leads in under 2 seconds, locks photo-verified quotes to your hard pricing floors, and certifies every finished job.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://srvuz.com/">
+<meta property="og:title" content="SRVUZ OS™ — Your autonomous front office and QA engine">
+<meta property="og:description" content="Every other tool waits for you to dry your hands. SRVUZ runs your shop while you work.">
+<meta property="og:image" content="https://srvuz.com/assets/logo/srvuz_wordmark_lockup.png">
+<meta property="og:site_name" content="SRVUZ">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SRVUZ OS™ — Your autonomous front office and QA engine">
+<meta name="twitter:description" content="Answer high-ticket leads in under 2 seconds. Lock photo-verified quotes. Certify every finished job.">
+<meta name="twitter:image" content="https://srvuz.com/assets/logo/srvuz_wordmark_lockup.png">
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/os.css?v=8">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js', 'is-door');
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('reduce', 'no-gl'); } catch (e) {}
+  try {
+    var chosen = '';
+    var match = document.cookie.match(/(?:^|; )srvuz_side=(software|services)(?:;|$)/);
+    if (match) chosen = match[1];
+    if (!chosen) { var stored = localStorage.getItem('srvuz_side'); if (stored === 'software' || stored === 'services') chosen = stored; }
+    if (chosen) root.setAttribute('data-door', chosen);
+  } catch (e) { /* storage blocked */ }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://srvuz.com/#organization",
+      "name": "SRVUZ",
+      "url": "https://srvuz.com",
+      "description": "SRVUZ OS is B2B front-office, photo-verified quoting and QA software for high-ticket automotive, marine, and aviation service operators."
+    },
+    {
+      "@type": "AutoWash",
+      "@id": "https://smrdetailing.com/#business",
+      "name": "Shine My Ride 757",
+      "telephone": "+1-757-689-9821",
+      "url": "https://www.smrdetailing.com",
+      "parentOrganization": { "@id": "https://srvuz.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://srvuz.com/#srvuz-os",
+      "name": "SRVUZ OS",
+      "url": "https://srvuz.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "provider": { "@id": "https://srvuz.com/#organization" },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Tier 1 · Managed R.A.C.E. Front-Office Core",
+          "priceCurrency": "USD",
+          "description": "$2,500 one-time setup + $697/mo",
+          "priceSpecification": [
+            { "@type": "UnitPriceSpecification", "price": 2500, "priceCurrency": "USD", "unitText": "one-time setup" },
+            { "@type": "UnitPriceSpecification", "price": 697, "priceCurrency": "USD", "unitText": "month", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" } }
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Tier 2 · Custom Multi-Bay / Marine / Aviation FDE Transformation",
+          "priceCurrency": "USD",
+          "description": "$15,000 turnkey deployment + $997/mo",
+          "priceSpecification": [
+            { "@type": "UnitPriceSpecification", "price": 15000, "priceCurrency": "USD", "unitText": "one-time setup" },
+            { "@type": "UnitPriceSpecification", "price": 997, "priceCurrency": "USD", "unitText": "month", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" } }
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Tier 3 · Enterprise Fleet & Regional Clearinghouse Node",
+          "priceCurrency": "USD",
+          "description": "$25,000–$50,000+ custom setup + $2,500/mo SLA",
+          "priceSpecification": [
+            { "@type": "UnitPriceSpecification", "minPrice": 25000, "priceCurrency": "USD", "unitText": "custom setup" },
+            { "@type": "UnitPriceSpecification", "price": 2500, "priceCurrency": "USD", "unitText": "month", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- 0. Persona bar + sticky nav -->
+<div class="persona" role="region" aria-label="Audience switcher">
+  <div class="wrap persona__in">
+    <p class="persona__txt"><strong>For Asset Operators</strong> <span aria-hidden="true">|</span> <span class="persona__q">Need automotive, marine, or aviation service in Hampton Roads?</span> <a href="https://www.smrdetailing.com" rel="noopener">Book Shine My Ride 757 →</a></p>
+    <button class="motion" type="button" id="motion-toggle" aria-pressed="false">Pause motion</button>
+  </div>
+</div>
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="logo" href="./" aria-label="SRVUZ"><svg class="logo__mark" viewBox="684.690 615.237 677.416 827.577" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#64adef" d="M 1184.984 729.320 C 1139.131 706.936 1094.920 681.478 1049.924 657.454 Q 1027.331 645.391 1023.705 643.237 L 889.075 716.221 L 889.629 1055.183 Q 894.463 1057.397 927.805 1074.331 Q 961.295 1091.340 1086.336 1153.780 Q 1135.452 1178.307 1139.448 1181.382 Q 1115.754 1194.892 1031.739 1239.857 C 993.669 1260.233 956.192 1281.758 918.225 1302.336 Q 873.959 1326.330 867.774 1330.351 Q 876.059 1335.612 944.912 1371.710 Q 1016.926 1409.465 1023.374 1414.814 Q 1057.487 1394.550 1090.271 1377.663 C 1112.778 1366.070 1134.883 1352.171 1157.813 1341.554 L 1157.739 1254.125 Q 1157.561 1046.674 1156.802 1018.626 C 1140.825 1009.305 1123.815 1001.183 1107.274 992.652 L 903.141 887.371 Q 915.974 879.449 1022.492 821.430 Q 1133.899 760.747 1175.765 736.651 C 1180.312 734.033 1189.168 731.363 1184.984 729.320 Z"/><path fill="#64adef" d="M 714.554 810.330 Q 713.224 811.067 713.238 822.625 L 713.492 1031.529 Q 755.066 1051.510 841.103 1095.757 Q 851.579 1101.145 854.370 1102.216 L 853.674 734.714 Q 837.555 742.226 714.554 810.330 Z"/><path fill="#64adef" d="M 1262.579 1285.698 C 1286.398 1272.909 1310.127 1259.214 1334.106 1246.862 C 1333.415 1189.287 1333.904 1131.914 1333.630 1074.376 L 1333.438 1034.159 L 1271.517 1002.095 Q 1201.309 965.739 1193.231 961.860 L 1193.388 1323.844 Q 1200.697 1318.925 1262.579 1285.698 Z"/><path fill="#64adef" d="M 1225.830 751.707 Q 1209.561 761.534 1162.823 787.198 L 1052.417 847.823 Q 1058.566 851.510 1128.479 886.920 L 1283.801 965.589 Q 1328.601 988.280 1333.899 990.300 Q 1333.463 974.526 1333.645 941.375 Q 1334.073 863.561 1333.478 811.576 L 1277.665 780.460 C 1260.369 770.817 1242.848 761.752 1225.830 751.707 Z"/><path fill="#64adef" d="M 970.778 1230.171 Q 994.614 1217.218 993.530 1216.354 Q 992.445 1215.489 931.515 1184.344 L 712.690 1072.491 C 714.266 1130.432 713.046 1188.837 713.189 1246.889 Q 714.480 1247.340 729.280 1255.316 Q 801.604 1294.291 827.103 1309.478 Q 845.770 1298.101 970.778 1230.171 Z"/></svg><span class="logo__t">SRVUZ</span><sup aria-hidden="true">™</sup></a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#platform">Platform</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#asset-passport">Asset Passport</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://srvuz.com/academy">Academy</a>
+      <a href="https://srvuz.com/login">Sign In</a>
+    </nav>
+    <button class="btn btn--primary btn--sm" type="button" data-open="sms-modal">See a sample text (simulated)</button>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav-links"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Door: the previous srvuz.com door (chrome 3D Software / Services words over optical glass), carrying the current SRVUZ OS copy and links -->
+<section class="door" id="door" aria-labelledby="h1">
+  <div class="wrap door__in">
+    <p class="eyebrow">SRVUZ OS™ · YOUR AUTONOMOUS FRONT OFFICE &amp; QA ENGINE</p>
+    <h1 id="h1">Every other tool waits for you to dry your hands. SRVUZ runs your shop while you work.</h1>
+    <div class="door-choices">
+      <article class="door-col" id="door-software" aria-labelledby="door-software-title">
+        <a class="door-word" href="#os-story" data-door-choice="software" aria-label="Software: SRVUZ OS"><span class="door-word__type">Software</span></a>
+        <div class="door-copy">
+          <p class="door-qualifier">for operators who want the system</p>
+          <h2 class="door-headline" id="door-software-title">SRVUZ OS. Stop losing high-ticket jobs to missed calls and guesswork quotes.</h2>
+          <p class="door-price">$2,500 + $697/mo, $15,000 + $997/mo, or $25,000–$50,000+ + $2,500/mo</p>
+          <a class="btn btn--primary door-cta" href="#apply">Book a walkthrough</a>
+        </div>
+      </article>
+      <article class="door-col" id="door-services" aria-labelledby="door-services-title">
+        <a class="door-word" href="https://srvuz.com/services#detailing" data-door-choice="services" aria-label="Services: SRVUZ Detailing"><span class="door-word__type">Services</span></a>
+        <div class="door-copy">
+          <p class="door-qualifier">for owners who want the work done</p>
+          <h2 class="door-headline" id="door-services-title">SRVUZ Detailing. Book the work on the asset you own.</h2>
+          <p class="door-lines">Automotive, marine, aviation, industrial equipment, commercial fleets, and dealerships.</p>
+          <p class="door-proof"><b>4.9★ from 310+ Google reviews</b></p>
+          <p class="door-price">Quoted after we see the asset.</p>
+          <a class="btn btn--primary door-cta" href="https://srvuz.com/services#detailing">Book the work</a>
+        </div>
+      </article>
+    </div>
+    <p class="door-escape"><a href="#apply">Not sure? Talk to us</a> <span class="door-scroll" aria-hidden="true">Scroll ↓</span></p>
+  </div>
+</section>
+
+<!-- 2. Scene: SRVUZ OS story (pinned, scroll-driven glass asset) -->
+<section class="scene" id="os-story" data-scene="os" data-beats="4" aria-labelledby="os-story-h">
+  <div class="scene__pin">
+    <div class="wrap scene__grid">
+      <div class="scene__beats">
+        <h2 class="sr" id="os-story-h">SRVUZ OS: answer, quote, certify</h2>
+        <div class="beat is-active" data-step="0">
+          <div class="beat__card">
+            <p class="eyebrow">01 · Answer</p>
+            <p class="beat__h">Answer high-ticket leads in under 2 seconds.</p>
+            <p class="sub">Automotive, marine, and aviation leads get a reply while the crew keeps working.</p>
+            <div class="cta">
+              <button class="btn btn--primary" type="button" data-open="sms-modal">See a sample text (simulated)</button>
+              <a class="btn btn--ghost" href="#teaser" data-teaser="1">Watch 90s Teaser</a>
+            </div>
+          </div>
+        </div>
+        <div class="beat" data-step="1">
+          <div class="beat__card">
+            <p class="eyebrow">02 · Quote</p>
+            <p class="beat__h">Lock photo-verified quotes to your hard pricing floors.</p>
+            <p class="sub">The owner approves with one tap before a quote goes out.</p>
+            <div class="cta"><a class="btn btn--primary" href="#guardrails">See the guardrails</a></div>
+          </div>
+        </div>
+        <div class="beat" data-step="2">
+          <div class="beat__card">
+            <p class="eyebrow">03 · Certify</p>
+            <p class="beat__h">Certify every finished job.</p>
+            <p class="sub">Six-angle photo QA and a verifiable record per job. Photo QA and Asset Passports are coming.</p>
+            <div class="cta"><a class="btn btn--primary" href="#asset-passport">See a sample Asset Passport</a></div>
+          </div>
+        </div>
+        <div class="beat" data-step="3">
+          <div class="beat__card">
+            <p class="eyebrow">04 · Run it</p>
+            <p class="beat__h">What are unanswered leads costing you?</p>
+            <p class="sub">Run your numbers, then book a walkthrough.</p>
+            <div class="cta">
+              <a class="btn btn--primary" href="#roi">Calculate Your Profit Leak ↓</a>
+              <a class="btn btn--ghost" href="#apply">Book a walkthrough</a>
+            </div>
+          </div>
+        </div>
+        <ol class="scene__rail" aria-hidden="true"><li class="is-active"></li><li></li><li></li><li></li></ol>
+      </div>
+      <div class="scene__stage" aria-hidden="true"><span class="fb" data-fb="car"><svg class="core-fallback" viewBox="0 0 240 120" aria-hidden="true" focusable="false"><rect x="30" y="46" width="180" height="34" rx="16" fill="#fff" fill-opacity=".75" stroke="#0F171A" stroke-opacity=".35"/><path d="M62 48l24-22h62l26 22" fill="none" stroke="#5A6570" stroke-width="3" stroke-linejoin="round"/><circle cx="78" cy="88" r="14" fill="#fff" stroke="#5A6570" stroke-width="3"/><circle cx="164" cy="88" r="14" fill="#fff" stroke="#5A6570" stroke-width="3"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Teaser (storyboard preview, unchanged markup) -->
+<section class="sec sec--teaser" aria-labelledby="h-teaser">
+  <div class="wrap">
+    <p class="eyebrow">SRVUZ OS™ in 90 seconds</p>
+    <h2 id="h-teaser">Wet hands. Phone ringing. SRVUZ answers.</h2>
+    <p class="sub">Answer high-ticket automotive, marine, and aviation leads in under 2 seconds, lock photo-verified quotes to your hard pricing floors, and certify every finished job.</p>
+    <div class="hero__media" id="teaser">
+      <figure class="player" aria-label="Teaser player: storyboard preview">
+        <div class="player__stage" id="player-stage" data-beat="0">
+          <div class="sb sb--left" aria-hidden="true">
+            <svg viewBox="0 0 240 280" role="presentation" focusable="false">
+              <rect width="240" height="280" fill="#E9ECEF"/>
+              <rect y="196" width="240" height="84" fill="#D6DBE0"/>
+              <path d="M30 196 L96 112 Q112 94 132 104 L170 128 L150 150 L118 134 L72 196Z" fill="#fff" stroke="#0E1116" stroke-width="2"/>
+              <circle cx="132" cy="76" r="22" fill="#fff" stroke="#0E1116" stroke-width="2"/>
+              <rect x="148" y="132" width="62" height="26" rx="6" fill="#0E1116"/>
+              <rect x="196" y="126" width="24" height="38" rx="5" fill="#1C2430"/>
+              <path d="M214 170 q4 12 0 20 M204 172 q4 12 0 20 M224 170 q4 12 0 20" stroke="#4D5662" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <g class="ring"><rect x="22" y="40" width="46" height="78" rx="9" fill="#0E1116"/><rect x="27" y="48" width="36" height="58" rx="3" fill="#fff"/><circle cx="45" cy="112" r="3" fill="#fff"/></g>
+              <path class="wave" d="M76 56 q10 10 0 20 M86 48 q16 18 0 36" stroke="#0E1116" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="sb__cap">Wet hands. Phone ringing. 8:47 PM.</span>
+          </div>
+          <div class="sb sb--right">
+            <div class="ui">
+              <div class="ui__bar"><b>SRVUZ OS</b><span class="ui__tag">Sample</span></div>
+              <div class="ui__row" data-b="1"><i class="dot"></i><span>Incoming call answered</span><em>1.8s</em></div>
+              <div class="ui__row" data-b="2"><i class="dot"></i><span>Walkaround photos received</span><em>4 of 4</em></div>
+              <div class="thumbs" data-b="2" aria-hidden="true"><s></s><s></s><s></s><s></s></div>
+              <div class="ui__row" data-b="3"><i class="dot"></i><span>EXIF/GPS verified</span><em class="badge">Verified</em></div>
+              <div class="ui__row ui__row--big" data-b="4"><i class="dot"></i><span>$1,850 · owner 1-tap approval sent</span><em>YES / EDIT</em></div>
+            </div>
+            <span class="sb__cap">SRVUZ answers while the crew keeps working.</span>
+          </div>
+          <button class="play" type="button" id="player-play" aria-label="Play storyboard preview"><span class="play__tri" aria-hidden="true"></span></button>
+        </div>
+        <figcaption class="player__bar">
+          <span class="player__time" id="player-time">0:00 / 1:30</span>
+          <span class="player__beat" id="player-beat" aria-live="polite">Storyboard preview</span>
+          <span class="tagline">Storyboard · final video not published</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Scene: SRVUZ Detailing story (pinned, one glass asset per specialization) -->
+<section class="scene scene--det" id="detailing-story" data-scene="det" data-beats="4" aria-labelledby="det-story-h">
+  <div class="scene__pin">
+    <div class="wrap scene__grid">
+      <div class="scene__beats">
+        <p class="eyebrow">SRVUZ Detailing</p>
+        <h2 class="scene__h" id="det-story-h">Book the work on the asset you own.</h2>
+        <div class="beat is-active" data-step="0">
+          <div class="beat__card">
+            <p class="beat__h">Automotive and dealerships</p>
+            <p class="sub">Sample record: Automotive Ceramic/PPF. Quoted after we see the asset.</p>
+            <div class="cta"><a class="btn btn--primary" href="https://srvuz.com/services#detailing">Book the work</a></div>
+          </div>
+        </div>
+        <div class="beat" data-step="1">
+          <div class="beat__card">
+            <p class="beat__h">Marine</p>
+            <p class="sub">Sample record: 73-ft Coastal Catamaran. Quoted after we see the asset.</p>
+            <div class="cta"><a class="btn btn--primary" href="https://srvuz.com/marine">See marine</a><a class="btn btn--ghost" href="https://srvuz.com/services#detailing">Book the work</a></div>
+          </div>
+        </div>
+        <div class="beat" data-step="2">
+          <div class="beat__card">
+            <p class="beat__h">Aviation</p>
+            <p class="sub">Sample record: Hangar Aviation. Quoted after we see the asset.</p>
+            <div class="cta"><a class="btn btn--primary" href="https://srvuz.com/aviation">See aviation</a><a class="btn btn--ghost" href="https://srvuz.com/services#detailing">Book the work</a></div>
+          </div>
+        </div>
+        <div class="beat" data-step="3">
+          <div class="beat__card">
+            <p class="beat__h">Commercial fleets and industrial equipment</p>
+            <p class="sub">Quoted after we see the asset. In Hampton Roads, <a href="https://www.smrdetailing.com" rel="noopener">book Shine My Ride 757</a>.</p>
+            <div class="cta"><a class="btn btn--primary" href="https://srvuz.com/commercial">See commercial</a><a class="btn btn--ghost" href="https://srvuz.com/services#detailing">Book the work</a></div>
+          </div>
+        </div>
+        <ul class="spec scene__spec" aria-label="Six specializations">
+          <li data-for="0">Automotive</li><li data-for="1">Marine</li><li data-for="2">Aviation</li><li data-for="3">Industrial equipment</li><li data-for="3">Commercial fleets</li><li data-for="0">Dealerships</li>
+        </ul>
+        <ol class="scene__rail" aria-hidden="true"><li class="is-active"></li><li></li><li></li><li></li></ol>
+      </div>
+      <div class="scene__stage" aria-hidden="true"><span class="fb" data-fb="car"><svg class="core-fallback" viewBox="0 0 240 120" aria-hidden="true" focusable="false"><rect x="30" y="46" width="180" height="34" rx="16" fill="#fff" fill-opacity=".75" stroke="#0F171A" stroke-opacity=".35"/><path d="M62 48l24-22h62l26 22" fill="none" stroke="#5A6570" stroke-width="3" stroke-linejoin="round"/><circle cx="78" cy="88" r="14" fill="#fff" stroke="#5A6570" stroke-width="3"/><circle cx="164" cy="88" r="14" fill="#fff" stroke="#5A6570" stroke-width="3"/></svg></span><span class="fb" data-fb="yacht"><svg class="core-fallback" viewBox="0 0 240 120" aria-hidden="true" focusable="false"><path d="M18 70c46 28 160 26 204-12l-18 22H40z" fill="#fff" fill-opacity=".75" stroke="#0F171A" stroke-opacity=".35"/><path d="M120 62V16l44 46z" fill="#fff" fill-opacity=".6" stroke="#5A6570" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="fb" data-fb="jet"><svg class="core-fallback" viewBox="0 0 240 120" aria-hidden="true" focusable="false"><path d="M16 64h140l64-18v14l-64 16H16z" fill="#fff" fill-opacity=".75" stroke="#0F171A" stroke-opacity=".35"/><path d="M90 64L60 24h22l40 40M90 72l-30 34h22l40-34" fill="none" stroke="#5A6570" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="fb" data-fb="tower"><svg class="core-fallback" viewBox="0 0 160 220" aria-hidden="true" focusable="false"><rect x="46" y="24" width="68" height="168" fill="#fff" fill-opacity=".75" stroke="#0F171A" stroke-opacity=".35"/><path d="M46 70h68M46 116h68M46 160h68" stroke="#5A6570" stroke-width="3"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Roles + vignette -->
+<section class="sec sec--dark" id="platform" aria-labelledby="h-bay">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">The platform</p>
+    <h2 id="h-bay">Always in the bay. Never on hold.</h2>
+    <div class="vig">
+      <div class="phone" role="group" aria-label="Sample voice and SMS log">
+        <div class="phone__bar"><span>SRVUZ · Intake log</span><span class="tag tag--dk">Sample</span></div>
+        <div class="phone__body" id="vignette">
+          <div class="evt evt--in"><small>Incoming call · 8:47 PM</small>“Hey, I need full ceramic on a 2025 Porsche 911 GT3 and wash pricing on a 50-ft cruiser.”</div>
+          <div class="evt evt--out"><small>SRVUZ · 1.7s response</small>Sent your secure walkaround upload link. Snap 4 angles so I can lock your exact surface scope.</div>
+          <div class="evt evt--sys"><small>System status</small>
+            <ul>
+              <li><span class="ok">✓</span> EXIF/GPS verified</li>
+              <li>Paint condition <b>1.1x</b></li>
+              <li>Floor locked on example quote: <b>$1,850</b></li>
+              <li>High-ticket alert texted to owner</li>
+            </ul>
+          </div>
+        </div>
+        <p class="phone__foot">Sample conversation. Vehicle, vessel and numbers are illustrative.</p>
+      </div>
+      <p class="vig__lead">Four hires an operator wants off their plate. Each one is a module you can see working.</p>
+    </div>
+    <div class="cards4">
+      <article class="card card--dk"><span class="card__n">01</span><h3>Your 24/7 Receptionist</h3><p>Sub-second Fish Audio voice &amp; SMS intake captures vehicle, vessel, or tail-number specs and 3–4 walkaround photos while your crew stays on the job.</p></article>
+      <article class="card card--dk"><span class="card__n">02</span><h3>Your Margin Guard</h3><p>Multi-agent optical scoring checks photos against hardcoded Python pricing floors so nobody underquotes oxidation, pet hair, or marine gelcoat.</p></article>
+      <article class="card card--dk"><span class="card__n">03</span><h3>Your Dispatcher</h3><p>Square sync, available on request at deployment, is built to create customer profiles, hold bay or mobile van slots, and request deposits without brittle Zapier chains.</p></article>
+      <article class="card card--dk"><span class="card__n">04</span><h3>Your QA Inspector</h3><p>Blocks blurry, shaded, stripped-EXIF, or off-site completion photos in real time, then issues an Asset Passport before closing the invoice. Photo QA and Asset Passports are coming; shown here as Sample.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Connectors + ticker -->
+<section class="sec" id="operating-layer" aria-labelledby="h-op">
+  <div class="wrap">
+    <p class="eyebrow">Real-time awareness</p>
+    <h2 id="h-op">Not a CRM you babysit. An operating layer that’s always on.</h2>
+    <ul class="strip" aria-label="Integrations and signals">
+      <li class="pend">Square Appointments <small>on request</small></li><li class="pend">Square Invoices <small>on request</small></li><li>Live Voice (Fish Audio)</li>
+      <li class="pend">A2P SMS <small>pending carrier registration</small></li>
+      <li class="pend">EXIF/GPS Telemetry <small>coming</small></li><li>Google Business Profile</li><li class="pend">SHA-256 Ledger <small>coming</small></li><li>Custom Webhooks</li>
+    </ul>
+    <div class="feed" role="region" aria-label="Sample shop activity feed">
+      <div class="feed__bar">
+        <span><i class="live" aria-hidden="true"></i> Sample activity</span>
+        <button class="btn btn--ghost btn--sm" type="button" id="feed-toggle" aria-pressed="false">Pause feed</button>
+      </div>
+      <ol class="feed__list" id="feed-list" tabindex="0" aria-label="Sample activity, scrollable">
+        <li><time>9:42 PM</time><p>4 walkaround photos verified <span>(EXIF/GPS passed · Virginia Beach, VA)</span></p></li>
+        <li><time>9:43 PM</time><p>Ceramic quote locked ($1,850) · 1-tap founder SMS approval sent</p></li>
+        <li><time>9:44 PM</time><p>Owner replied YES · $350 deposit link sent &amp; bay held</p></li>
+        <li><time>10:05 AM</time><p>6-angle QA gate rejected (hood reflection glare) · Tech prompted to reshoot</p></li>
+        <li><time>10:12 AM</time><p>SHA-256 Asset Passport minted (SRVUZ-PASS-757ALPHA) · 5-star review link sent</p></li>
+      </ol>
+      <p class="feed__foot">Sample activity. Times and values are illustrative, not a live customer feed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Recipes -->
+<section class="sec sec--off" id="recipes" aria-labelledby="h-rec">
+  <div class="wrap">
+    <p class="eyebrow">Recipes</p>
+    <h2 id="h-rec">Turn missed calls and sloppy handoffs into closed revenue.</h2>
+    <p class="lead">Automations your shop actually needs. Each one shows its trigger, its tools and its outcome. Square sync is available on request; Photo QA and Asset Passports are coming.</p>
+    <div class="recipes">
+      <article class="recipe">
+        <p class="cat">Intake &amp; Sales</p>
+        <h3>The Midnight Ceramic Closer</h3>
+        <p class="tools"><span>Live Voice</span><span>A2P SMS</span><span>Square (on request)</span></p>
+        <ol class="flow"><li>Missed call or text</li><li>Under 2 seconds: voice/SMS response</li><li>4-photo walkaround link</li><li>Floor-locked quote</li><li>Deposit link (Square, on request)</li></ol>
+      </article>
+      <article class="recipe">
+        <p class="cat">Margin Control</p>
+        <h3>The Big-Ticket Guardrail</h3>
+        <p class="tools"><span>Pricing floors</span><span>A2P SMS</span></p>
+        <ol class="flow"><li>Any quote above $1,500 (ceramic, PPF, marine, aviation)</li><li>Quote pauses automatically</li><li>Owner gets a 1-tap YES/NO text</li><li>Client sees it only after approval</li></ol>
+      </article>
+      <article class="recipe">
+        <p class="cat">Field QA</p>
+        <h3>The 6-Angle QA Release</h3>
+        <p class="tools"><span>EXIF/GPS Telemetry</span><span>SHA-256 Ledger</span><span>Square Invoices (on request)</span></p>
+        <ol class="flow"><li>Technician uploads 6 completion angles</li><li>EXIF/GPS and glare check passes</li><li>Invoice unlocks</li><li>Asset Passport issued (coming)</li></ol>
+      </article>
+      <article class="recipe">
+        <p class="cat">Retention</p>
+        <h3>The Shine Club Converter</h3>
+        <p class="tools"><span>Google Business Profile</span><span>Square</span></p>
+        <ol class="flow"><li>Post-QA completion triggers</li><li>Automated 5-star Google review request</li><li>Recurring monthly maintenance plan pitch</li><li>Synced to Square (on request)</li></ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Asset Passport -->
+<section class="sec" id="asset-passport" aria-labelledby="h-pass">
+  <div class="wrap">
+    <p class="eyebrow">Asset Passport</p>
+    <h2 id="h-pass">Finished work your clients can actually hold, verify, and resell.</h2>
+    <p class="lead">Asset Passports are in build. The records below are Sample data, and the verifier recomputes each SHA-256 in your browser.</p>
+    <div class="pass">
+      <div class="pass__ui">
+        <div class="vtabs" role="tablist" aria-label="Passport verticals" aria-orientation="vertical" id="pass-tabs">
+          <button role="tab" id="pt-auto" aria-selected="true" aria-controls="pass-card" data-pass="auto">Automotive Ceramic/PPF</button>
+          <button role="tab" id="pt-cat" aria-selected="false" aria-controls="pass-card" data-pass="cat" tabindex="-1">73-ft Coastal Catamaran</button>
+          <button role="tab" id="pt-air" aria-selected="false" aria-controls="pass-card" data-pass="air" tabindex="-1">Hangar Aviation</button>
+        </div>
+        <div class="pcard" id="pass-card" role="tabpanel" aria-labelledby="pt-auto">
+          <div class="pcard__head"><span class="mono" id="pc-id">SRVUZ-PASS-757ALPHA</span><span class="vbadge"><i aria-hidden="true">✓</i> Verified</span></div>
+          <p class="pcard__asset" id="pc-asset"></p>
+          <dl class="pcard__dl">
+            <div><dt>Service date</dt><dd id="pc-date"></dd></div>
+            <div><dt>GPS area</dt><dd id="pc-gps"></dd></div>
+            <div class="wide"><dt>Service record</dt><dd id="pc-rec"></dd></div>
+            <div class="wide"><dt>SHA-256 hash</dt><dd class="mono hash" id="pc-hash"></dd></div>
+          </dl>
+          <ul class="angles" id="pc-angles" aria-label="Six-angle QA photos"></ul>
+          <p class="pcard__foot">Sample record. Not a real client job.</p>
+        </div>
+      </div>
+      <div class="pass__verify">
+        <h3>Verify a Passport</h3>
+        <p>Enter a passport ID. This verifier returns sample records only.</p>
+        <form id="pass-form" novalidate>
+          <label for="pass-id">Passport ID</label>
+          <div class="row"><input id="pass-id" name="id" type="text" value="SRVUZ-PASS-757ALPHA" autocomplete="off" spellcheck="false"><button class="btn btn--primary" type="submit">Verify Passport</button></div>
+        </form>
+        <div class="result" id="pass-result" role="status" aria-live="polite" hidden></div>
+        <p class="note">Sample IDs: <button class="linkbtn" type="button" data-fill="SRVUZ-PASS-757ALPHA">SRVUZ-PASS-757ALPHA</button>, <button class="linkbtn" type="button" data-fill="SRVUZ-PASS-757BRAVO">SRVUZ-PASS-757BRAVO</button>, <button class="linkbtn" type="button" data-fill="SRVUZ-PASS-757CHARLIE">SRVUZ-PASS-757CHARLIE</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Guardrails + proof -->
+<section class="sec sec--dark" id="guardrails" aria-labelledby="h-guard">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">Guardrails &amp; Deployment Alpha proof</p>
+    <h2 id="h-guard">Zero price hallucinations. Complete owner control.</h2>
+    <div class="mocks">
+      <div class="panel" role="group" aria-label="Sample price floor lock control panel">
+        <div class="panel__head"><b>Price floor lock</b><span class="tag tag--dk">Sample</span></div>
+        <div class="prow"><span>Example quote</span><span class="lock"><b>$1,450</b> <i class="vbadge vbadge--sm">LOCKED</i></span></div>
+        <div class="prow"><label for="oxi">Oxidation Multiplier</label><span class="mono" id="oxi-out">1.1x</span></div>
+        <input id="oxi" class="range" type="range" min="1.1" max="1.3" step="0.1" value="1.1" aria-describedby="oxi-note">
+        <p class="micro" id="oxi-note">Range 1.1x–1.3x. Adjust to preview how the multiplier is shown on the quote.</p>
+        <div class="prow"><span>Override Permission</span><span class="chip">Owner Only</span></div>
+        <div class="try">
+          <label for="disc">Try to discount the quote</label>
+          <input id="disc" class="range" type="range" min="1200" max="1850" step="10" value="1850" aria-describedby="disc-out">
+          <p class="try__out" id="disc-out" role="status" aria-live="polite">Quote: $1,850</p>
+        </div>
+      </div>
+      <div class="imsg" role="group" aria-label="Sample owner approval text message">
+        <div class="imsg__head"><span>SRVUZ</span><span class="tag tag--dk">Sample</span></div>
+        <div class="bubble">
+          <b>SRVUZ ALERT:</b> High-ticket scope ready. 73-ft Catamaran Restoration (Gloucester, VA). EXIF/GPS: PASSED. Estimate: Quote by inspection / $4,200+ tier. Reply YES to release or EDIT to adjust.
+        </div>
+        <div class="reply" role="group" aria-label="Sample reply">
+          <button type="button" class="rbtn" data-reply="YES">YES</button>
+          <button type="button" class="rbtn" data-reply="EDIT">EDIT</button>
+        </div>
+        <p class="bubble bubble--me" id="reply-out" hidden></p>
+      </div>
+    </div>
+    <ul class="proof" aria-label="Proof">
+      <li><b>4.9★ from 310+ Google Reviews</b><span>Shine My Ride 757 — Deployment Alpha</span></li>
+      <li><b>15/15 Adversarial Eval Score</b><span>150-iteration prompt-injection &amp; pricing stress test</span></li>
+      <li><b>EXIF/GPS Spoof Detection &amp; 6-Angle Photo Gate</b><span>Blocks off-site, stripped-EXIF and glare-shot photos</span></li>
+      <li><b>STOP opt-out footer on every text</b><span>Every outbound text carries the opt-out line</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. ROI -->
+<section class="sec sec--off" id="roi" aria-labelledby="h-roi">
+  <div class="wrap">
+    <p class="eyebrow">Profit leak calculator</p>
+    <h2 id="h-roi">What are unanswered leads costing you?</h2>
+    <div class="roi">
+      <form class="roi__in" id="roi-form" novalidate>
+        <div class="fld"><label for="roi-miss">Missed Calls / Unanswered Texts Per Week</label><input id="roi-miss" type="number" inputmode="decimal" min="0" step="1" value="18"></div>
+        <div class="fld"><label for="roi-job">Average High-Ticket Job Value ($)</label><input id="roi-job" type="number" inputmode="decimal" min="0" step="50" value="1250"></div>
+        <p class="micro">Formula: monthlyLeak = missedPerWeek × 4.33 × 0.25 × jobValue. Assumptions: 4.33 weeks per month, and 25% of missed leads would have booked. The defaults (18 per week, $1,250) are the starting values on our calculator, not an average for any shop.</p>
+      </form>
+      <div class="roi__out" role="status" aria-live="polite">
+        <div class="kpi"><span>Estimated Monthly Revenue Leaking Today</span><b id="roi-leak">$24,356</b></div>
+        <div class="kpi"><span>Auto-Recommended Tier</span><b id="roi-tier">Tier 1 — Managed R.A.C.E. Front-Office Core</b></div>
+        <div class="kpi"><span>Net Monthly Gain After SRVUZ OS</span><b id="roi-net">$23,659</b><small id="roi-net-note">Leak minus the $697 Tier 1 monthly fee. Setup fees are one-time and not included.</small></div>
+        <div class="roi__cta">
+          <a class="btn btn--primary" id="roi-cta1" href="#apply" data-tier="tier1">Stop This Leak → Book a walkthrough</a>
+          <a class="btn btn--ghost" id="roi-cta2" href="#apply" data-tier="tier2">Book FDE Audit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Pricing -->
+<section class="sec" id="pricing" aria-labelledby="h-price">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="h-price">Maximum shop leverage. Zero hidden complexity.</h2>
+    <div class="tabs" role="tablist" aria-label="Pricing editions" id="price-tabs">
+      <button role="tab" id="tab-self" aria-selected="true" aria-controls="panel-self" data-tab="self">Self-Serve OS</button>
+      <button role="tab" id="tab-dfy" aria-selected="false" aria-controls="panel-dfy" data-tab="dfy" tabindex="-1">Done-For-You FDE</button>
+      <button role="tab" id="tab-acad" aria-selected="false" aria-controls="panel-acad" data-tab="acad" tabindex="-1">SRVUZ Academy</button>
+    </div>
+
+    <div role="tabpanel" id="panel-self" aria-labelledby="tab-self" class="tp">
+      <div class="tp__top">
+        <p class="tp__lead"><b>Book a walkthrough before you commit.</b> Self-serve checkout is not open yet.</p>
+        <div class="bill" role="group" aria-label="Billing period">
+          <button type="button" id="bill-m" aria-pressed="true">Monthly</button>
+          <button type="button" id="bill-a" aria-pressed="false">Annual</button>
+        </div>
+      </div>
+      <div class="plans plans--2">
+        <article class="plan">
+          <h3>Solo</h3>
+          <p class="price"><b data-m="$149" data-a="$119">$149</b><span>/mo</span></p>
+          <p class="billed" data-m="Billed monthly" data-a="Billed annually ($1,428/yr)">Billed monthly</p>
+          <p class="ideal">Ideal for solo mobile detailers &amp; 1-bay studios.</p>
+          <ul class="feat">
+            <li>24/7 Voice &amp; SMS Receptionist</li><li>Walkaround photo intake link</li><li>Hardcoded automotive pricing floors</li><li>Square sync (on request)</li><li>Automated review &amp; maintenance follow-ups</li><li>Book a walkthrough first</li>
+          </ul>
+          <a class="btn btn--primary" href="#apply" data-tier="selfserve-solo">Book a walkthrough</a>
+        </article>
+        <article class="plan plan--pop">
+          <p class="flag">Most Popular</p>
+          <h3>Crew</h3>
+          <p class="price"><b data-m="$199" data-a="$159">$199</b><span>/mo</span></p>
+          <p class="billed" data-m="Billed monthly" data-a="Billed annually ($1,908/yr)">Billed monthly</p>
+          <p class="ideal">Ideal for 2–3 van crews &amp; multi-tech shops.</p>
+          <ul class="feat">
+            <li>Everything in Solo</li><li>Multi-tech dispatch routing</li><li>6-angle EXIF/GPS Photo-QA portal (coming)</li><li>SHA-256 Asset Passports (coming)</li><li>&gt;$1,500 founder SMS approval gate</li><li>Book a walkthrough first</li>
+          </ul>
+          <a class="btn btn--primary" href="#apply" data-tier="selfserve-crew">Book a walkthrough</a>
+        </article>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-dfy" aria-labelledby="tab-dfy" class="tp" hidden>
+      <p class="tp__lead"><b>Forward Deployed Engineer builds &amp; integrates everything.</b></p>
+      <div class="plans plans--3">
+        <article class="plan">
+          <h3>Tier 1 · Managed R.A.C.E. Front-Office Core</h3>
+          <p class="price"><b>$2,500</b><span> one-time + $697/mo</span></p>
+          <p class="ideal">Ideal for $15k–$44k/mo PPF &amp; ceramic studios.</p>
+          <ul class="feat"><li>Custom voice/SMS training</li><li>Branded walkaround link</li><li>Custom pricing floors</li><li>Square Appointments/Invoices pipeline (on request)</li><li>Automated 5-star review &amp; Shine Club sequences</li><li>100% of Academy spend credits toward setup</li></ul>
+          <a class="btn btn--primary" href="#apply" data-tier="tier1">Deploy R.A.C.E. Core</a>
+        </article>
+        <article class="plan plan--pop">
+          <p class="flag">Most Popular DFY</p>
+          <h3>Tier 2 · Custom Multi-Bay / Marine / Aviation FDE</h3>
+          <p class="price"><b>$15,000</b><span> turnkey + $997/mo</span></p>
+          <p class="ideal">Ideal for $45k–$199k/mo multi-bay facilities, coastal marine yards, and FBO aviation detailers.</p>
+          <ul class="feat"><li>Everything in Tier 1</li><li>1-on-1 FDE SOP extraction</li><li>Multi-vertical optical underwriting (auto, marine, aviation)</li><li>Binary &gt;$1,500 SMS founder gate</li><li>6-angle Photo-QA portal (coming)</li><li>SHA-256 Asset Passports (coming)</li><li>Custom 150-run red-team eval suite</li></ul>
+          <a class="btn btn--primary" href="#apply" data-tier="tier2">Book Custom FDE Audit</a>
+        </article>
+        <article class="plan">
+          <h3>Tier 3 · Enterprise Fleet &amp; Regional Clearinghouse Node</h3>
+          <p class="price"><b>$25,000–$50,000+</b><span> custom setup + $2,500/mo SLA</span></p>
+          <p class="ideal">Ideal for franchises, yacht brokerages, FBO networks, and commercial fleet operators.</p>
+          <ul class="feat"><li>Multi-territory dispatch routing</li><li>Automated subcontractor split-payout ledger (25%–35% retained underwriting margin)</li><li>White-labeled Asset Passport portal (coming)</li><li>Custom ERP/API webhooks</li><li>Dedicated red-team security SLA</li></ul>
+          <a class="btn btn--primary" href="#apply" data-tier="tier3">Request Enterprise Spec</a>
+        </article>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-acad" aria-labelledby="tab-acad" class="tp" hidden>
+      <p class="tp__lead"><b>100% credit-upward ladder.</b> Each step credits toward the next, and the last step credits toward Done-For-You setup.</p>
+      <ol class="ladder">
+        <li><span class="step">Step 1</span><div><h3>Profit Leak &amp; R.A.C.E. Bottleneck Calculator</h3><p>Instant access, no sign-up.</p></div><b>$0</b></li>
+        <li><span class="step">Step 2</span><div><h3>AI-Proof Detailing Book &amp; Pricing Playbook</h3><p>100% credits toward the Toolkit.</p></div><b>$27</b></li>
+        <li><span class="step">Step 3</span><div><h3>AI-Proof Operator Toolkit</h3><p>SOPs, SMS scripts, 4-corner &amp; 5-photo checklists. 100% credits toward the Accelerator.</p></div><b>$97</b></li>
+        <li><span class="step">Step 4</span><div><h3>Detailing Domination 6-Week Live Accelerator</h3><p>Max 12 founding seats, 60 days Skool Lab, optional $49/mo after. 100% credits toward DFY setup.</p></div><b>$697</b></li>
+      </ol>
+      <p class="tp__cta"><a class="btn btn--primary" href="https://srvuz.com/academy">Open SRVUZ Academy</a></p>
+    </div>
+
+    <div class="econ" id="econ" aria-labelledby="h-econ">
+      <h3 id="h-econ">What it costs, and what it takes to cover it</h3>
+      <p class="micro">Cost figures come straight from the prices above. “Jobs to cover” uses the job value from the calculator (<span id="econ-job">$1,250</span>). It is an example, not a promise of results, and it uses job value rather than profit per job.</p>
+      <div class="tbl" role="region" aria-label="Cost and break-even table" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Monthly</th><th scope="col">First-year cost</th><th scope="col">Jobs/mo to cover monthly fee</th></tr></thead>
+        <tbody id="econ-rows"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Application -->
+<section class="sec sec--off" id="apply" aria-labelledby="h-apply">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow">B2B Architecture Application</p>
+    <h2 id="h-apply">Tell us how your shop runs. We’ll scope the deployment.</h2>
+    <p class="lead">For Tier 2 and Tier 3 operators. We review every application and reply with an audit time.</p>
+    <form class="form" id="apply-form" method="post" action="#" novalidate>
+      <input type="hidden" id="tier-hint" name="tier_hint" value="">
+      <div class="fld"><label for="facility">Shop / Facility Name</label><input id="facility" name="facility" type="text" required autocomplete="organization"></div>
+      <fieldset class="fld">
+        <legend>Primary Verticals</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="vertical" value="Auto"> Auto</label>
+          <label><input type="checkbox" name="vertical" value="Marine"> Marine</label>
+          <label><input type="checkbox" name="vertical" value="Aviation"> Aviation</label>
+        </div>
+      </fieldset>
+      <div class="fld"><label for="revenue">Current Monthly Revenue Band</label>
+        <select id="revenue" name="revenue_band" required>
+          <option value="">Select a band</option>
+          <option value="$15k–$44k/mo">$15k–$44k/mo</option>
+          <option value="$45k–$199k/mo">$45k–$199k/mo</option>
+          <option value="$200k+/mo">$200k+/mo</option>
+        </select>
+      </div>
+      <div class="fld"><label for="bays">Bays or Mobile Units</label><input id="bays" name="bays" type="text" required autocomplete="off"></div>
+      <div class="fld"><label for="contact">Direct Mobile / Email</label><input id="contact" name="contact" type="text" required autocomplete="email"></div>
+      <div data-attr-fields></div>
+      <button class="btn btn--primary" type="submit">Submit application</button>
+      <p class="micro">Submitting saves your application on our server for review. It does not send a text or an email to you. Direct mobile and email are used only to schedule your audit.</p>
+      <p class="err" id="apply-err" role="alert" hidden></p>
+    </form>
+    <p class="confirm" id="apply-ok" role="status" tabindex="-1" hidden></p>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div>
+        <h2 class="foot__h">Platform</h2>
+        <ul>
+          <li><a href="#platform">Overview</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+          <li><a href="#asset-passport">Asset Passport</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#roi">ROI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">Divisions</h2>
+        <ul>
+          <li><a href="https://srvuz.com/aviation">Aviation</a></li>
+          <li><a href="https://srvuz.com/marine">Marine</a></li>
+          <li><a href="https://srvuz.com/commercial">Commercial</a></li>
+          <li><a href="https://srvuz.com/operators">Operators</a></li>
+          <li><a href="https://srvuz.com/academy">SRVUZ Academy</a></li>
+          <li><a href="https://srvuz.com/consulting">Consulting</a></li>
+          <li><a href="https://srvuz.com/recruiting">Recruiting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">Reach</h2>
+        <ul>
+          <li><a href="#apply">Book a walkthrough</a></li>
+          <li><a href="tel:+17576899821">757-689-9821</a></li>
+          <li>Virginia Beach / Chesapeake, VA</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">Deployment Alpha</h2>
+        <p>Shine My Ride 757™ — Founding Detailing Brand of SRVUZ · 4.9★ from 310+ Google reviews · Book local service at <a href="https://www.smrdetailing.com" rel="noopener">smrdetailing.com</a></p>
+      </div>
+    </div>
+    <div class="foot__base">
+      <p><b>SRVUZ</b> is pronounced “service.” SRVUZ OS is the software. SRVUZ Academy is separate from it. Shine My Ride 757 is the Deployment Alpha proof business.</p>
+      <p><a href="https://srvuz.com/services">Services</a> · <a href="https://srvuz.com/pricing">Pricing</a> · <a href="https://srvuz.com/terms">Terms</a> · <a href="https://srvuz.com/privacy">Privacy</a> · <a href="https://srvuz.com/login">Sign In</a></p>
+      <p class="micro">“Sample” labels mark illustrative examples. They are not customer results. © SRVUZ.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating launcher + drawer -->
+<button class="launcher" type="button" id="launcher" aria-haspopup="dialog" aria-controls="live-drawer">Try a sample (simulated)</button>
+
+<dialog class="drawer" id="live-drawer" aria-labelledby="drawer-h">
+  <div class="drawer__head"><h2 id="drawer-h">Try a sample (simulated)</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <p class="micro">Simulated intake on this page. No text or call is sent to anyone.</p>
+  <div class="dchat" id="dchat" role="log" aria-live="polite"></div>
+  <div class="dq" id="dq"></div>
+  <form class="dphone" id="dphone" novalidate>
+    <label for="dph">Want the real thing on your phone?</label>
+    <div class="row"><input id="dph" name="phone" type="tel" autocomplete="tel" placeholder="Mobile number"><button class="btn btn--primary btn--sm" type="submit">Request SMS demo</button></div>
+    <p class="micro" id="dph-out" role="status"></p>
+  </form>
+</dialog>
+
+<!-- Modals (simulated) -->
+<dialog class="modal" id="sms-modal" aria-labelledby="sms-h">
+  <div class="drawer__head"><h2 id="sms-h">See a sample text (simulated)</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <form id="sms-form" novalidate>
+    <p>Enter your mobile number or email to see the sample quote flow.</p>
+    <label for="sms-in">Mobile or email</label>
+    <input id="sms-in" name="contact" type="text" autocomplete="email" inputmode="email" required>
+    <p class="err" id="sms-err" role="alert" hidden>Enter a valid mobile number or email.</p>
+    <div data-attr-fields></div>
+    <button class="btn btn--primary" type="submit">Show me the sample flow</button>
+    <p class="micro">Simulated. We do not text or email you from this form, and nothing is sent to our server.</p>
+  </form>
+  <div class="simflow" id="sms-flow" hidden>
+    <p class="tag">Sample flow · simulated</p>
+    <div class="evt evt--in"><small>You, 8:47 PM</small>Need full ceramic on a 2025 Porsche 911 GT3.</div>
+    <div class="evt evt--out"><small>SRVUZ · 1.7s</small>Sent your secure walkaround upload link. Snap 4 angles so I can lock your exact surface scope.</div>
+    <div class="evt evt--sys"><small>System status</small>EXIF/GPS verified · Paint condition 1.1x · Floor locked on example quote: $1,850 · High-ticket alert texted to owner.</div>
+    <p class="micro">Real SMS demos are pending carrier registration. We saved nothing. Book a call below and we will run it live for you.</p>
+    <a class="btn btn--primary" href="#apply" data-close-nav>Book FDE Audit</a>
+  </div>
+</dialog>
+
+
+<script src="assets/os.js?v=4" defer></script>
+<script src="assets/door.js?v=3" defer></script>
+</body>
+</html>
