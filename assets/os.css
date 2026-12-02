@@ -760,3 +760,25 @@ html.story-live.no-gl .scene--one .scene__stage .fb{width:min(60%,320px)}
   .scene--one .beat .cta .btn{min-height:42px;padding:0 15px;font-size:15px;white-space:normal;text-align:center}
   .scene--one .beat__card{max-width:100%}
 }
+
+/* v4: door copy — tidy price chips, partner, home care */
+.door-tiers{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.door-tiers li{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font:500 13.5px/1.25 var(--sans);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.door-cta--ghost{box-shadow:none}
+.door-partner{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font:400 15.5px/1.35 var(--sans);color:var(--ink)}
+.door-partner b{font-weight:650}
+.door-copy > .door-proof{margin-top:6px}
+.door-home{margin:16px 0 0;font:400 14.5px/1.45 var(--sans);color:var(--mut)}
+.door-home a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.door-home a:hover{color:var(--blue)}
+.door-copy .btn{max-width:100%}
+@media (max-width:899px){
+  .door h1{font-size:clamp(26px,7.2vw,34px);margin-bottom:28px;padding:0 8px}
+  .door-tiers li{white-space:normal;font-size:13px;padding:7px 10px}
+  .door-partner,.door-home{padding-left:4px;padding-right:4px}
+  .door-copy .btn{white-space:normal}
+}
+.door-home-links{margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;font:600 14px/1.4 var(--sans)}
+.door-home-links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.door-home-links a:hover{color:var(--blue)}
+.door-home-links span{color:var(--mut);font-weight:400}
